@@ -138,9 +138,12 @@ In particular, if $\alpha \ge \alpha_0$ and $\beta \le \beta_0$ with $0 \le \bet
 
 \begin{proof}
 Multiplying $|u\rangle$ and $|w\rangle$ by unit phases does not change any inner-product modulus, so we may assume $\langle v | u \rangle = \cos\alpha \ge 0$ and $\langle v | w \rangle = \cos\beta \ge 0$. Decompose orthogonally $|u\rangle = \cos\alpha |v\rangle + |u'\rangle$ and $|w\rangle = \cos\beta |v\rangle + |w'\rangle$, where $|u'\rangle, |w'\rangle \perp |v\rangle$ satisfy $\||u'\rangle\| = \sin\alpha$ and $\||w'\rangle\| = \sin\beta$ (valid in every finite dimension $\ge 1$, including dimension $1$ where $|u'\rangle = |w'\rangle = 0$). By the triangle and Cauchy-Schwarz inequalities,
-\[
-  |\langle u | w \rangle| = \bigl|\cos\alpha \cos\beta + \langle u' | w' \rangle\bigr| \le \cos\alpha \cos\beta + \||u'\rangle\|\,\||w'\rangle\| = \cos\alpha \cos\beta + \sin\alpha \sin\beta = \cos(\alpha - \beta).
-\]
+\begin{align*}
+  |\langle u | w \rangle|
+  &= \bigl|\cos\alpha \cos\beta + \langle u' | w' \rangle\bigr|
+   \le \cos\alpha \cos\beta + \||u'\rangle\|\,\||w'\rangle\| \\
+  &= \cos\alpha \cos\beta + \sin\alpha \sin\beta = \cos(\alpha - \beta).
+\end{align*}
 When $\alpha \ge \alpha_0 > \beta_0 \ge \beta$, we have $0 < \alpha_0 - \beta_0 \le \alpha - \beta \le \pi/2$; since $\cos$ is decreasing on $[0, \pi/2]$, $\cos(\alpha - \beta) \le \cos(\alpha_0 - \beta_0)$.
 \end{proof}
 
@@ -534,14 +537,22 @@ Although all four theorems above are proved analytically in full generality, we 
 
 \section{Self-Contained Certificate Data and Reproducibility Ledger}\label{app:ledger}
 
-To make all numerical parameters, rational certificates, and formal theorem identifiers transparent and reproducible from this manuscript (with full code execution in the companion repository), we record the exact scope partition and certificate parameters matching \texttt{verify/verify\_zero\_float.py}, \texttt{verify/hp\_check.py}, and \texttt{lean/TwoVsTwoUncertainty/Basic.lean}.
+To make all numerical parameters, rational certificates, and formal theorem identifiers transparent and reproducible from this manuscript (with full code execution in the companion repository), we record the exact scope partition and certificate parameters matching \texttt{verify\_zero\_float.py}, \texttt{hp\_check.py}, and \texttt{TwoVsTwoUncertainty/Basic.lean}.
 
 \paragraph{Exact scope partition.}
 \begin{itemize}
   \item \texttt{verify/verify\_zero\_float.py} verifies exact rational identities only: Table~\ref{tab:separation} rational fractions for $d \in \{2, 10, 26, 50, 82\}$ ($c_{\op}$, $c'_{\min}$, $c'_{\min}/c_{\op}$), rational entries $c_{\op} = 49/100$ ($d = 4$), $c'_{\min} = 4/5$ ($d = 5$), and $c_{\op} = 49/150$ ($d = 6$), the exact integer-squared bracket $(845692 - 430000)^2 < (24 \cdot 10^4)^2 \cdot 3 < (845693 - 430000)^2$ for $d = 4$, diagonal phase-invariance ratios $c'/c_{\op} = d$ for $d \in \{2, 3, 4, 5, 10, 26\}$, rational Fubini-Study identities, and the exact Lemma~\ref{lem:interpolation} and Arimoto-R\'enyi dual exponent identities ($\eta = 2/p - 1 = 1 - 2/q$, $p(1+\eta)/2 = 1$, and $\alpha/(1-\alpha) = \beta/(\beta-1)$).
   \item \texttt{verify/hp\_check.py} verifies all underlying transcendental and numerical values rounded to six decimals in Table~\ref{tab:separation} (including odd $d \in \{3, 5, 7\}$, $d = 6$, irrational $c'_{\min}$ for $d = 4$, and all nat/bit logarithmic gains) to 50 working digits, plus 50-digit brute-force $2 \times 2$ block verification ($d \in \{2, 3, 4, 5, 6\}$), all three $c'$-attainment regimes, and mixed-state checks of~\eqref{eq:arimoto-ur} and~\eqref{eq:main-mi}.
-  \item \texttt{lean/TwoVsTwoUncertainty/Basic.lean} formalizes 12 exact \texttt{Int}-arithmetic theorems (\texttt{pythagorean\_gram\_sum}, \texttt{pythagorean\_gram\_diff}, \texttt{gram\_quadratic\_sos}, \texttt{gram\_quadratic\_upper\_bound}, \texttt{pythagorean\_separation\_identity}, \texttt{pythagorean\_strict\_separation}, \texttt{pythagorean\_nontriviality\_identity}, \texttt{pythagorean\_strict\_nontriviality}, \texttt{fubini\_study\_lagrange\_identity}, \texttt{arimoto\_dual\_prefactor\_identity}, \texttt{d4\_c\_prime\_exact\_bracket}, and \texttt{table1\_pythagorean\_checkpoints}) using pure \texttt{Init} with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$; analytic complex interpolation, continuous trigonometric identities, and transcendental logarithms are proved analytically in Sections~\ref{sec:cprime} through~\ref{sec:separation} and cross-checked numerically by \texttt{hp\_check.py} and \texttt{tests/test\_all.py}.
+  \item \texttt{lean/TwoVsTwoUncertainty/Basic.lean} formalizes 12 exact \texttt{Int}-arithmetic theorems using pure \texttt{Init} with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$; analytic complex interpolation, continuous trigonometric identities, and transcendental logarithms are proved analytically in Sections~\ref{sec:cprime} through~\ref{sec:separation} and cross-checked numerically by \texttt{hp\_check.py} and \texttt{tests/test\_all.py}. The 12 machine-checked theorem names in \texttt{TwoVsTwoUncertainty} are:
 \end{itemize}
+\begin{verbatim}
+pythagorean_gram_sum              pythagorean_gram_diff
+gram_quadratic_sos                gram_quadratic_upper_bound
+pythagorean_separation_identity   pythagorean_strict_separation
+pythagorean_nontriviality_identity pythagorean_strict_nontriviality
+fubini_study_lagrange_identity    arimoto_dual_prefactor_identity
+d4_c_prime_exact_bracket          table1_pythagorean_checkpoints
+\end{verbatim}
 
 \paragraph{Exact certificate parameters for Table~\ref{tab:separation}.}
 At the Pythagorean angle $t = \arctan(3/4)$ ($\cos t = 4/5$, $\sin t = 3/5$, $\sin(2t) = 24/25$, $t \approx 0.6435011087932844\text{ rad}$), the asymptotic constant in~\eqref{eq:sep-asymp} is
