@@ -1,0 +1,14 @@
+import TwoVsTwoUncertainty.Basic
+
+#print axioms TwoVsTwoUncertainty.pythagorean_gram_sum
+#print axioms TwoVsTwoUncertainty.pythagorean_gram_diff
+#print axioms TwoVsTwoUncertainty.gram_quadratic_sos
+#print axioms TwoVsTwoUncertainty.gram_quadratic_upper_bound
+#print axioms TwoVsTwoUncertainty.pythagorean_separation_identity
+#print axioms TwoVsTwoUncertainty.pythagorean_strict_separation
+#print axioms TwoVsTwoUncertainty.pythagorean_nontriviality_identity
+#print axioms TwoVsTwoUncertainty.pythagorean_strict_nontriviality
+#print axioms TwoVsTwoUncertainty.fubini_study_lagrange_identity
+#print axioms TwoVsTwoUncertainty.arimoto_dual_prefactor_identity
+#print axioms TwoVsTwoUncertainty.d4_c_prime_exact_bracket
+#print axioms TwoVsTwoUncertainty.table1_pythagorean_checkpoints
