@@ -1,5 +1,5 @@
 /-!
-Exact algebraic certificates (pure `Init`, zero Mathlib, zero `sorry`, zero `native_decide`)
+Exact algebraic certificates (pure `Init`, zero Mathlib, pure kernel proofs, standard axioms only)
 supporting the unconditional all-dimension resolution of the
 Grudka-Horodecki-Horodecki-Horodecki-Klobus-Pankowski (Phys. Rev. A 88, 032106, 2013)
 two-vs-two mutual uncertainty conjecture.
