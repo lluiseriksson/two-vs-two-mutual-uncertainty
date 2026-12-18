@@ -35,16 +35,16 @@ Grudka, M.~Horodecki, P.~Horodecki, R.~Horodecki, Klobus, and Pankowski (\emph{P
 \[
   I(A^{(1)} : B^{(1)})_{\rho} + I(A^{(2)} : B^{(2)})_{\rho} \le 2 \log d + \log c',
 \]
-with $c' = \max_{V \in U(d)} \max_{i,j} |\langle b_i^{(1)} | V U^{\mathsf{T}} V^{\dagger} | b_j^{(2)} \rangle|^2$ and $U^{\dagger} |a_k^{(2)}\rangle = |a_k^{(1)}\rangle$, remained proved only for maximally entangled states (their Theorem~3) and open for general bipartite states $\rho_{AB}$ in every dimension $d \ge 2$.
+with $c' = \max_{V \in U(d)} \max_{i,j} |\langle b_i^{(1)} | V U^{\mathsf{T}} V^{\dagger} | b_j^{(2)} \rangle|^2$ and $U^{\dagger} |a_k^{(2)}\rangle = |a_k^{(1)}\rangle$, was proved by Grudka et al.\ only for maximally entangled states (their Theorem~3), while stronger bounds with $c_{\max}$ also follow for states with nonnegative conditional von Neumann entropy $S(B|A)_{\rho} \ge 0$ (including all separable states) and unsteerable correlations; the unrestricted conjecture for arbitrary entangled bipartite states $\rho_{AB}$ remained open in every dimension $d \ge 2$.
 We resolve this conjecture completely and unconditionally for all finite dimensions $d_A, d_B \ge 2$ and all bipartite quantum states $\rho_{AB}$ (pure or mixed, entangled or separable).
 First, we establish the exact closed-form geometric evaluation $c' = \cos^2(\max\{0,\, \alpha_{\min} - \theta(U)\})$, where $\alpha_{\min} = \arccos(\max_{i,j} |\langle b_i^{(1)} | b_j^{(2)} \rangle|)$ and $\theta(U) = \min(\pi/2,\, \tfrac{1}{2}\arc(\spec(U)))$, which characterizes the exact non-triviality regime $c' < 1 \iff \arc(\spec(U)) < 2\alpha_{\min}$.
-Second, via a self-contained Hadamard three-lines interpolation on mixed-norm matrix spaces $\ell_2(\ell_p)$, a tensor-product Fubini-Study embedding, and Minkowski/reverse-Minkowski convexity, we prove the universal dual Arimoto-R\'enyi conditional entropy uncertainty relation
+Second, via a self-contained Hadamard three-lines interpolation on mixed-norm matrix spaces $\ell_2(\ell_p)$, a tensor-product Fubini-Study embedding, and Minkowski/reverse-Minkowski convexity across pure-state decompositions, we prove the universal dual Arimoto-R\'enyi conditional entropy uncertainty relation
 \[
   H_{\alpha}^{\mathrm{Ar}}(B^{(1)} | A^{(1)})_{\rho} + H_{\beta}^{\mathrm{Ar}}(B^{(2)} | A^{(2)})_{\rho} \ge -\log c_{\op} \ge -\log c'_{\min} \ge -\log c'(U)
 \]
-for every bipartite state $\rho_{AB}$ on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ and every dual pair $\alpha, \beta \in [1/2, \infty]$ with $1/\alpha + 1/\beta = 2$. Here $c_{\op} = \|T\|_{(2,1) \to (2,\infty)}^2$ is a phase- and permutation-invariant operational constant satisfying $c_{\max} \le c_{\op} \le c'_{\min} \le c'(U)$.
+for every bipartite state $\rho_{AB}$ on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ and every dual pair $\alpha, \beta \in [1/2, \infty]$ with $1/\alpha + 1/\beta = 2$. Here $c_{\op} = \|T\|_{(2,1) \to (2,\infty)}^2$ is a phase- and permutation-invariant operational constant (sharp for pure states at $(\alpha, \beta) = (1/2, \infty)$) satisfying $c_{\max} \le c_{\op} \le c'_{\min} \le c'(U)$.
 Taking $\alpha \to 1$ yields the conjectured two-vs-two mutual uncertainty relation in all dimensions, together with Alice-Bob symmetrized and phase-minimized sharpenings.
-Finally, on the planar-rotation plus Fourier family $U_t = R_t \oplus I_{d-2}$, $\mathcal{B}^{(2)} = F_d \mathcal{B}^{(1)}$ ($t \in (0, \pi/4)$), we prove that $U_t$ is globally phase- and permutation-optimal for $c'$, obtain exact closed forms for both $c_{\op}$ and $c'_{\min}$ for every $d \ge 2$, and prove strict separation $c_{\op} < c'_{\min}$ for every $d \ge 3$ with unbounded logarithmic advantage $\log(c'_{\min}/c_{\op}) = \log d + \log(\sin^2 t / (1 + \sin 2t)) + O(d^{-1/2}) \to +\infty$.
+Finally, on the planar-rotation plus Fourier family $U_t = R_t \oplus I_{d-2}$, $\mathcal{B}^{(2)} = F_d \mathcal{B}^{(1)}$ ($t \in (0, \pi/4)$), we prove that $U_t$ is globally phase- and permutation-optimal for $c'$, obtain exact closed forms for both $c_{\op}$ and $c'_{\min}$ for every $d \ge 2$, and prove strict separation $c_{\op} < c'_{\min}$ for every $d \ge 3$ with unbounded logarithmic advantage $\log(c'_{\min}/c_{\op}) = \log d + \log(\sin^2 t / (1 + \sin 2t)) + O(d^{-1/2}) \to +\infty$ for fixed $t \in (0, \pi/4)$ as $d \to \infty$.
 \end{abstract}
 
 \section{Introduction}
@@ -66,7 +66,7 @@ Grudka, M.~Horodecki, P.~Horodecki, R.~Horodecki, Klobus, and Pankowski~\cite{Gr
   \end{equation}
 \end{enumerate}
 
-GHHHKP proved~\eqref{eq:ghhhkp-conj} for maximally entangled states (Theorem~3 of~\cite{Grudka2013}), where the ricochet identity $(U \otimes I)|\Phi^+\rangle = (I \otimes U^{\mathsf{T}})|\Phi^+\rangle$ transfers $U$ from Alice's subsystem to Bob's subsystem and reduces the problem to the single-system Maassen-Uffink inequality. As GHHHKP explicitly observed following Theorem~3 of~\cite{Grudka2013}, this reduction fails for non-maximally entangled states because a non-maximally entangled state can exhibit strictly larger measurement mutual information than a maximally entangled state in the same Schmidt basis. Consequently,~\eqref{eq:ghhhkp-conj} remained open for arbitrary bipartite states $\rho_{AB}$ in every dimension $d \ge 2$ (supported only by numerical searches up to $d = 3$).
+GHHHKP proved~\eqref{eq:ghhhkp-conj} for maximally entangled states (Theorem~3 of~\cite{Grudka2013}), where the ricochet identity $(U \otimes I)|\Phi^+\rangle = (I \otimes U^{\mathsf{T}})|\Phi^+\rangle$ transfers $U$ from Alice's subsystem to Bob's subsystem and reduces the problem to the single-system Maassen-Uffink inequality. As GHHHKP explicitly observed following Theorem~3 of~\cite{Grudka2013}, this reduction fails for non-maximally entangled states because a non-maximally entangled state can exhibit strictly larger measurement mutual information than a maximally entangled state in the same Schmidt basis. Separately, the stronger bound with $c_{\max}$ (hence~\eqref{eq:ghhhkp-conj}) also follows for states satisfying $S(B|A)_{\rho} \ge 0$ (including all separable states) from quantum-memory entropic uncertainty relations and data processing~\cite{Berta2010,ColesPiani2014}, and for correlations admitting a local hidden-state model at all dual Arimoto-R\'enyi orders~\cite{KrivachyFrowisBrunner2018}. Nevertheless, the unrestricted two-vs-two conjecture~\eqref{eq:ghhhkp-conj} covering arbitrary entangled and steerable bipartite states $\rho_{AB}$ (where $S(B|A)_{\rho} < 0$) remained open in every dimension $d \ge 2$, supported only by numerical searches up to $d = 3$.
 
 \paragraph{Main contributions.}
 We resolve~\eqref{eq:ghhhkp-conj} unconditionally in all finite dimensions $d_A, d_B \ge 2$ and for all bipartite quantum states $\rho_{AB}$ through four interlocking results:
@@ -76,13 +76,13 @@ We resolve~\eqref{eq:ghhhkp-conj} unconditionally in all finite dimensions $d_A,
     c' = \cos^2\!\bigl(\max\{0,\, \alpha_{\min} - \theta(U)\}\bigr),
   \]
   where $\alpha_{\min} = \arccos\sqrt{c_{\max}} \in [0, \pi/2]$ and $\theta(U) = \min(\pi/2, \tfrac{1}{2}\arc(\spec(U)))$. This gives the exact non-triviality criterion $c' < 1 \iff \arc(\spec(U)) < 2\alpha_{\min}$.
-  \item \textbf{Theorem~\ref{thm:arimoto}} bypasses the maximally entangled ricochet trick altogether by formulating the pure-state measurement map $T(\Psi) = U^{\dagger}\Psi W$ on mixed-norm matrix spaces $\ell_2(\ell_p)$ (whose derivative at $p = 2$ is literally $-\tfrac{1}{4} H(B|A)$). A self-contained Hadamard three-lines interpolation, combined with a tensor-product Fubini-Study embedding and Minkowski/reverse-Minkowski convexity across purifications, yields the dual Arimoto-R\'enyi conditional entropy uncertainty relation
+  \item \textbf{Theorem~\ref{thm:arimoto}} bypasses the maximally entangled ricochet trick altogether by formulating the pure-state measurement map $T(\Psi) = U^{\dagger}\Psi W$ on mixed-norm matrix spaces $\ell_2(\ell_p)$ (for Frobenius-normalized amplitude matrices $\|\Psi\|_F = 1$ and natural logarithms, $\frac{d}{dp}\|\Psi\|_{2,p}\big|_{p=2} = -\tfrac{1}{4} H(B|A)$). A self-contained Hadamard three-lines interpolation, combined with a tensor-product Fubini-Study embedding and Minkowski/reverse-Minkowski convexity across pure-state decompositions, yields the dual Arimoto-R\'enyi conditional entropy uncertainty relation
   \[
     H_{\alpha}^{\mathrm{Ar}}(B^{(1)} | A^{(1)})_{\rho} + H_{\beta}^{\mathrm{Ar}}(B^{(2)} | A^{(2)})_{\rho} \ge -\log c_{\op} \ge -\log c'_{\min} \ge -\log c'(U)
   \]
   for all bipartite states $\rho_{AB}$ on $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ and all $\alpha, \beta \in [1/2, \infty]$ with $1/\alpha + 1/\beta = 2$.
-  \item \textbf{Theorem~\ref{thm:main-resolution}} takes the Shannon limit $\alpha, \beta \to 1$ to prove~\eqref{eq:ghhhkp-conj} unconditionally for every state $\rho_{AB}$ in every dimension $d_A, d_B \ge 2$, together with a strictly tighter phase- and permutation-invariant operational constant $c_{\op}$, Alice-Bob symmetrization, and a brief clarification of the concluding Eq.~(38) of~\cite{Grudka2013}.
-  \item \textbf{Theorem~\ref{thm:separation}} exhibits an explicit all-dimension family $U_t = R_t \oplus I_{d-2}$, $\mathcal{B}^{(2)} = F_d \mathcal{B}^{(1)}$ ($t \in (0, \pi/4)$) for which $U_t$ is globally phase- and permutation-optimal ($c'_{\min} = c'$), evaluates both $c_{\op}$ and $c'_{\min}$ in closed form for every $d \ge 2$, proves strict separation $c_{\op} < c'_{\min}$ for every $d \ge 3$ (with exact equality at $d = 2$), establishes an unbounded logarithmic advantage $\log(c'_{\min}/c_{\op}) = \log d + O_t(1) \to +\infty$, and specializes to exact rational Pythagorean certificates at $d = m^2 + 1$.
+  \item \textbf{Theorem~\ref{thm:main-resolution}} takes the Shannon limit $\alpha, \beta \to 1$ to prove~\eqref{eq:ghhhkp-conj} unconditionally for every state $\rho_{AB}$ in every dimension $d_A, d_B \ge 2$, together with a phase- and permutation-invariant operational constant $c_{\op} \le c'_{\min} \le c'(U)$, Alice-Bob symmetrization, and a brief clarification of the concluding Eq.~(38) of~\cite{Grudka2013}.
+  \item \textbf{Theorem~\ref{thm:separation}} exhibits an explicit all-dimension family $U_t = R_t \oplus I_{d-2}$, $\mathcal{B}^{(2)} = F_d \mathcal{B}^{(1)}$ ($t \in (0, \pi/4)$) for which $U_t$ is globally phase- and permutation-optimal ($c'_{\min} = c'$), evaluates both $c_{\op}$ and $c'_{\min}$ in closed form for every $d \ge 2$, proves strict separation $c_{\op} < c'_{\min}$ for every $d \ge 3$ (with exact equality at $d = 2$), establishes an unbounded logarithmic advantage $\log(c'_{\min}/c_{\op}) = \log d + O_t(1) \to +\infty$ for fixed $t$ as $d \to \infty$, and specializes to exact rational values of both constants (with rational-square ratio) whenever $d = m^2 + 1$ for odd $m \ge 1$ and $\cos t = a/c, \sin t = b/c$ for a Pythagorean triple $a^2 + b^2 = c^2$ ($a > b > 0$).
 \end{itemize}
 
 \section{Preliminaries and Notation}\label{sec:prelim}
@@ -137,9 +137,9 @@ In particular, if $\alpha \ge \alpha_0$ and $\beta \le \beta_0$ with $0 \le \bet
 \end{lemma}
 
 \begin{proof}
-Multiplying $|u\rangle$ and $|w\rangle$ by unit phases does not change any inner-product modulus, so we may assume $\langle u | v \rangle = \cos\alpha \ge 0$ and $\langle v | w \rangle = \cos\beta \ge 0$. Decompose $|u\rangle = \cos\alpha |v\rangle + \sin\alpha |u_{\perp}\rangle$ and $|w\rangle = \cos\beta |v\rangle + \sin\beta |w_{\perp}\rangle$, where $|u_{\perp}\rangle, |w_{\perp}\rangle$ are unit vectors orthogonal to $|v\rangle$ (arbitrary unit vectors orthogonal to $|v\rangle$ if $\sin\alpha = 0$ or $\sin\beta = 0$). By the triangle and Cauchy-Schwarz inequalities,
+Multiplying $|u\rangle$ and $|w\rangle$ by unit phases does not change any inner-product modulus, so we may assume $\langle v | u \rangle = \cos\alpha \ge 0$ and $\langle v | w \rangle = \cos\beta \ge 0$. Decompose orthogonally $|u\rangle = \cos\alpha |v\rangle + |u'\rangle$ and $|w\rangle = \cos\beta |v\rangle + |w'\rangle$, where $|u'\rangle, |w'\rangle \perp |v\rangle$ satisfy $\||u'\rangle\| = \sin\alpha$ and $\||w'\rangle\| = \sin\beta$ (valid in every finite dimension $\ge 1$, including dimension $1$ where $|u'\rangle = |w'\rangle = 0$). By the triangle and Cauchy-Schwarz inequalities,
 \[
-  |\langle u | w \rangle| = \bigl|\cos\alpha \cos\beta + \sin\alpha \sin\beta \langle u_{\perp} | w_{\perp} \rangle\bigr| \le \cos\alpha \cos\beta + \sin\alpha \sin\beta = \cos(\alpha - \beta).
+  |\langle u | w \rangle| = \bigl|\cos\alpha \cos\beta + \langle u' | w' \rangle\bigr| \le \cos\alpha \cos\beta + \||u'\rangle\|\,\||w'\rangle\| = \cos\alpha \cos\beta + \sin\alpha \sin\beta = \cos(\alpha - \beta).
 \]
 When $\alpha \ge \alpha_0 > \beta_0 \ge \beta$, we have $0 < \alpha_0 - \beta_0 \le \alpha - \beta \le \pi/2$; since $\cos$ is decreasing on $[0, \pi/2]$, $\cos(\alpha - \beta) \le \cos(\alpha_0 - \beta_0)$.
 \end{proof}
@@ -212,7 +212,7 @@ For $p \in [1, \infty]$, define the mixed $\ell_2(\ell_p)$ norm on $\mathbb{C}^{
   \qquad
   \|\Psi\|_{2, \infty} := \left( \sum_{k=1}^{d_A} \max_{1 \le i \le d_B} |\Psi_{k, i}|^2 \right)^{1/2}.
 \]
-For $p \in [1, \infty]$ with H\"older conjugate $p' = p/(p-1)$, row-wise H\"older and outer Cauchy-Schwarz inequalities give the standard exact duality
+For $p \in [1, \infty]$ with H\"older conjugate $p' = p/(p-1)$ (with the standard endpoint conventions $1' = \infty$ and $\infty' = 1$), row-wise H\"older and outer Cauchy-Schwarz inequalities give the standard exact duality
 \begin{equation}\label{eq:mixed-duality}
   \|Y\|_{2, p} = \sup_{\|\Phi\|_{2, p'} \le 1} \left|\sum_{k=1}^{d_A} \sum_{j=1}^{d_B} \Phi_{k, j} Y_{k, j}\right|.
 \end{equation}
@@ -222,9 +222,9 @@ Recall the linear operator $T(\Psi) = U^{\dagger} \Psi W$ from~\eqref{eq:amplitu
 \end{equation}
 Define also the phase- and permutation-minimized geometric constant
 \begin{equation}\label{eq:cprimemin-def}
-  c'_{\min} := \min_{\substack{\pi \in S_{d_A} \\ \phi \in \mathbb{R}^{d_A}}} c'\bigl(U D_{\phi} P_{\pi}\bigr),
+  c'_{\min} := \min_{\substack{\pi \in S_{d_A} \\ \phi \in [0, 2\pi)^{d_A}}} c'\bigl(U D_{\phi} P_{\pi}\bigr),
 \end{equation}
-where $D_{\phi} = \diag(e^{i\phi_1}, \dots, e^{i\phi_{d_A}})$ and $P_{\pi}$ permutes the basis vectors of $\mathcal{A}^{(1)}$.
+where $D_{\phi} = \diag(e^{i\phi_1}, \dots, e^{i\phi_{d_A}})$ and $P_{\pi}$ permutes the basis vectors of $\mathcal{A}^{(1)}$. Because $S_{d_A}$ is finite, $D_{\phi}$ ranges over the compact torus $(S^1)^{d_A}$, and $V \mapsto c'(V)$ is continuous on $U(d_A)$, the minimum in~\eqref{eq:cprimemin-def} is always attained.
 
 \begin{lemma}[Extreme-Point Formula, Invariance, and Tensor-Product Fubini-Study Bound]\label{lem:cop-bound}
 The constant $c_{\op}$ satisfies the exact formula
@@ -281,7 +281,7 @@ For every $p \in [1, 2]$, conjugate $q = p/(p-1) \in [2, \infty]$ (with $q = \in
 \begin{proof}
 The endpoints $(p, q) = (2, 2)$ and $(p, q) = (1, \infty)$ hold directly: $\|T(\Psi)\|_{2,2} = \|U^{\dagger}\Psi W\|_F = \|\Psi\|_F = \|\Psi\|_{2,2}$ since $U^{\dagger}$ and $W$ are unitary, and $\|T(\Psi)\|_{2,\infty} \le \sqrt{c_{\op}} \|\Psi\|_{2,1}$ by~\eqref{eq:cop-def}.
 
-Now let $1 < p < 2$ and $q = p/(p-1) \in (2, \infty)$, and set $\eta := 2 - 2/p = 1 - 2/q \in (0, 1)$, so that $(1+\eta)/2 = 1/p$. Fix any $\Psi, \Phi \in \mathbb{C}^{d_A \times d_B}$ with $\|\Psi\|_{2,p} = \|\Phi\|_{2,p} = 1$. Write $\Psi_{k,i} = |\Psi_{k,i}| e^{i\gamma_{k,i}}$ and $R_k = (\sum_i |\Psi_{k,i}|^p)^{1/p}$ (so $\sum_k R_k^2 = 1$), and similarly $\Phi_{k,j} = |\Phi_{k,j}| e^{i\delta_{k,j}}$ and $S_k = (\sum_j |\Phi_{k,j}|^p)^{1/p}$ ($\sum_k S_k^2 = 1$). On the strip $\mathcal{S} = \{z \in \mathbb{C} : 0 \le \RePart z \le 1\}$, define
+Now let $1 < p < 2$ and $q = p/(p-1) \in (2, \infty)$, and set $\eta := 2/p - 1 = 1 - 2/q \in (0, 1)$, so that $(1+\eta)/2 = 1/p$ and $\eta/2 = 1/2 - 1/q$. Fix any $\Psi, \Phi \in \mathbb{C}^{d_A \times d_B}$ with $\|\Psi\|_{2,p} = \|\Phi\|_{2,p} = 1$. Write $\Psi_{k,i} = |\Psi_{k,i}| e^{i\gamma_{k,i}}$ and $R_k = (\sum_i |\Psi_{k,i}|^p)^{1/p}$ (so $\sum_k R_k^2 = 1$), and similarly $\Phi_{k,j} = |\Phi_{k,j}| e^{i\delta_{k,j}}$ and $S_k = (\sum_j |\Phi_{k,j}|^p)^{1/p}$ ($\sum_k S_k^2 = 1$). On the strip $\mathcal{S} = \{z \in \mathbb{C} : 0 \le \RePart z \le 1\}$, define
 \[
   \Psi(z)_{k,i} := \begin{cases}
     R_k^{1 - p(1+z)/2}\, |\Psi_{k,i}|^{p(1+z)/2}\, e^{i\gamma_{k,i}}, & \Psi_{k,i} \neq 0,\\
@@ -368,6 +368,10 @@ For any finite joint distribution $P$ on $[d_A] \times [d_B]$ with row sums $p_k
 By L'H\^opital's rule, $\lim_{\gamma \to 1} H_{\gamma}^{\mathrm{Ar}}(B|A)_P = \lim_{\gamma \to 1} \frac{\gamma}{1-\gamma} \log f(\gamma) = -f'(1) = H(B|A)_P$. Letting $\alpha \to 1^-$ (so $\beta \to 1^+$) in Case~1 yields~\eqref{eq:arimoto-ur} at $(\alpha, \beta) = (1, 1)$.
 \end{proof}
 
+\begin{remark}[Endpoint sharpness of $c_{\op}$]\label{rem:endpoint-sharp}
+At the dual endpoint $(\alpha, \beta) = (1/2, \infty)$, the constant $-\log c_{\op}$ in~\eqref{eq:arimoto-ur} is optimal over pure states $|\psi\rangle_{AB}$: by compactness of the unit sphere in finite dimensions and homogeneity of $\|\cdot\|_{2,1}$ and $\|\cdot\|_{2,\infty}$, there exists a nonzero matrix $\Psi^*$ attaining $\|T(\Psi^*)\|_{2,\infty} = \sqrt{c_{\op}}\,\|\Psi^*\|_{2,1}$, and rescaling $\Psi = \Psi^*/\|\Psi^*\|_F$ gives a pure state with $H_{1/2}^{\mathrm{Ar}}(B^{(1)}|A^{(1)})_{\psi} + H_{\infty}^{\mathrm{Ar}}(B^{(2)}|A^{(2)})_{\psi} = -\log c_{\op}$.
+\end{remark}
+
 \section{Resolution of the GHHHKP Two-vs-Two Conjecture}\label{sec:resolution}
 
 \begin{theorem}[Unconditional Resolution of the GHHHKP Two-vs-Two Conjecture]\label{thm:main-resolution}
@@ -405,7 +409,7 @@ Two structural consequences deserve explicit note:
 
 \section{Strict All-Dimension Separation \texorpdfstring{$c_{\op} < c'_{\min}$}{c\_op < c'\_min} and Unbounded Gain}\label{sec:separation}
 
-Even after eliminating the phase-labeling artifact via $c'_{\min}$, our operational constant $c_{\op}$ is strictly tighter than $c'_{\min}$ in every dimension $d \ge 3$, with an unbounded logarithmic advantage as $d \to \infty$.
+Even after eliminating the phase-labeling artifact via $c'_{\min}$ (note that $c_{\op} = c'_{\min}$ can occur in any dimension, for instance when $\mathcal{A}^{(1)} = \mathcal{A}^{(2)}$), there exist explicit families in every dimension $d \ge 3$ where our operational constant $c_{\op}$ is strictly tighter than $c'_{\min}$, with an unbounded logarithmic advantage as $d \to \infty$.
 
 \begin{theorem}[Exact All-Dimension Separation on the Planar-Rotation plus Fourier Family]\label{thm:separation}
 For every integer $d \ge 2$ and every angle $t \in (0, \pi/4)$, let $\mathcal{A}^{(1)} = \mathcal{B}^{(1)} = \{|0\rangle, \dots, |d-1\rangle\}$ be the computational basis of $\mathbb{C}^d$, let $\mathcal{B}^{(2)} = F_d \mathcal{B}^{(1)}$ be the discrete Fourier basis ($W_{i,j} = d^{-1/2} e^{-2\pi i\, ij / d}$), and let $\mathcal{A}^{(2)} = U_t \mathcal{A}^{(1)}$ where $U_t = R_t \oplus I_{d-2}$ acts as $R_t = \begin{psmallmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{psmallmatrix}$ on $\operatorname{span}\{|0\rangle, |1\rangle\}$ and as the identity on $\operatorname{span}\{|2\rangle, \dots, |d-1\rangle\}$. Then:
@@ -431,7 +435,7 @@ For every integer $d \ge 2$ and every angle $t \in (0, \pi/4)$, let $\mathcal{A}
     \bigl(-\log c_{\op}\bigr) - \bigl(-\log c'_{\min}\bigr) = \log\frac{c'_{\min}}{c_{\op}} = \log d + \log\!\left(\frac{\sin^2 t}{1 + \sin(2t)}\right) + O(d^{-1/2}) \longrightarrow +\infty.
   \end{equation}
   \item \emph{Exact rational Pythagorean specialization:}
-  Whenever $\cos t = a/c$ and $\sin t = b/c$ for integers $a > b > 0$ with $a^2 + b^2 = c^2$ and $d = m^2 + 1$ for an odd integer $m \ge 1$ (so $d$ is even and $\sqrt{d - 1} = m$), both constants are exact rational squares:
+  Whenever $\cos t = a/c$ and $\sin t = b/c$ for integers $a > b > 0$ with $a^2 + b^2 = c^2$ and $d = m^2 + 1$ for an odd integer $m \ge 1$ (so $d$ is even and $\sqrt{d - 1} = m$), both constants are exact rational numbers and their ratio is the square of a rational number:
   \begin{equation}\label{eq:pyth-spec}
     c_{\op} = \frac{(a + b)^2}{(m^2 + 1)c^2}, \qquad
     c'_{\min} = \frac{(a + m b)^2}{(m^2 + 1)c^2}, \qquad
@@ -451,7 +455,14 @@ The eigenvalues of $U_t$ are $e^{it}, e^{-it}$ and $1$ (with multiplicity $d - 2
 To prove $\theta(U_t D_{\phi} P_{\pi}) \ge t$ for all $\pi \in S_d$ and $\phi \in \mathbb{R}^d$, set $\tilde{U} := U_t D_{\phi} P_{\pi}$. By Lemma~\ref{lem:numrange}(1) applied to $|x\rangle = |0\rangle$, we have $\cos\theta(\tilde{U}) \le |\langle 0 | \tilde{U} | 0 \rangle| = |(U_t P_{\pi})_{0,0}|$. Now $(U_t)_{0,0} = \cos t$, $(U_t)_{0,1} = -\sin t$, and $(U_t)_{0,r} = 0$ for $r \ge 2$. Since $t \in (0, \pi/4)$, $\cos t > \sin t > 0$, so in every permutation case $|\langle 0 | \tilde{U} | 0 \rangle| \le \cos t$, hence $\cos\theta(\tilde{U}) \le \cos t$ and therefore $\theta(\tilde{U}) \ge t$. Thus $c'_{\min}(U_t) = c'(U_t)$.
 
 \emph{Part (2).}
-In~\eqref{eq:cop-exact}, $U_t^{\dagger} = R_t^{\mathsf{T}} \oplus I_{d-2}$ is block-diagonal, so for any maps $i, j : [d] \to [d]$ the matrix $M_{k,r} = (U_t^{\dagger})_{k,r} W_{i(r), j(k)}$ decomposes as $M = M_{2 \times 2} \oplus \diag(W_{i(2),j(2)}, \dots, W_{i(d-1),j(d-1)})$. Each entry of the $(d-2) \times (d-2)$ diagonal block has modulus $d^{-1/2}$, so its operator norm squared is $1/d$. For the top $2 \times 2$ block, writing $i_0 = i(0)$, $i_1 = i(1)$, $j_0 = j(0)$, $j_1 = j(1)$, and $\omega = e^{2\pi i / d}$,
+In~\eqref{eq:cop-exact}, $U_t^{\dagger} = R_t^{\mathsf{T}}$ when $d = 2$ and $U_t^{\dagger} = R_t^{\mathsf{T}} \oplus I_{d-2}$ when $d \ge 3$. Accordingly, for any maps $i, j : [d] \to [d]$, the matrix $M_{k,r} = (U_t^{\dagger})_{k,r} W_{i(r), j(k)}$ equals $M_{2 \times 2}$ when $d = 2$, and decomposes as $M = M_{2 \times 2} \oplus \diag(W_{i(2),j(2)}, \dots, W_{i(d-1),j(d-1)})$ when $d \ge 3$. In the latter case, the residual $(d-2) \times (d-2)$ diagonal matrix has all off-diagonal entries equal to zero and every diagonal entry of modulus $d^{-1/2}$, so its squared operator norm equals $1/d$. Hence
+\[
+  \|M\|_{\op}^2 = \begin{cases}
+    \|M_{2 \times 2}\|_{\op}^2, & d = 2,\\
+    \max\{\|M_{2 \times 2}\|_{\op}^2,\, 1/d\}, & d \ge 3.
+  \end{cases}
+\]
+For the top $2 \times 2$ block, writing $i_0 = i(0)$, $i_1 = i(1)$, $j_0 = j(0)$, $j_1 = j(1)$, and $\omega = e^{2\pi i / d}$,
 \[
   M_{2 \times 2} = \frac{1}{\sqrt{d}}
   \begin{pmatrix}
@@ -487,7 +498,7 @@ Comparing~\eqref{eq:sep-cprime} and~\eqref{eq:sep-cop} gives exact equality at $
 
 \begin{table}[t]
 \centering
-\caption{Exact operational constant $c_{\op}$, phase-minimized GHHHKP constant $c'_{\min}$, ratio $c'_{\min}/c_{\op}$, and entropic improvement $\ln(c'_{\min}/c_{\op})$ (nats) and $\log_2(c'_{\min}/c_{\op})$ (bits) on the planar-rotation plus Fourier family of Theorem~\ref{thm:separation} at the Pythagorean angle $t = \arctan(3/4)$ ($\cos t = 4/5$, $\sin t = 3/5$, $\sin(2t) = 24/25$). Exact rational entries ($d \in \{2, 10, 26, 50, 82\}$, $c_{\op}$ for $d \in \{4, 6\}$, $c'_{\min}$ for $d = 5$, and the exact $d = 4$ rational bracket) are certified in \texttt{verify/verify\_zero\_float.py}; all decimal and transcendental entries are verified to 50 digits in \texttt{verify/hp\_check.py}.}
+\caption{Exact operational constant $c_{\op}$, phase-minimized GHHHKP constant $c'_{\min}$, ratio $c'_{\min}/c_{\op}$, and entropic improvement $\ln(c'_{\min}/c_{\op})$ (nats) and $\log_2(c'_{\min}/c_{\op})$ (bits) on the planar-rotation plus Fourier family of Theorem~\ref{thm:separation} at the Pythagorean angle $t = \arctan(3/4)$ ($\cos t = 4/5$, $\sin t = 3/5$, $\sin(2t) = 24/25$). Exact rational entries ($d \in \{2, 10, 26, 50, 82\}$, $c_{\op}$ for $d \in \{4, 6\}$, $c'_{\min}$ for $d = 5$, and the exact $d = 4$ rational bracket) are certified in \texttt{verify/verify\_zero\_float.py}; all displayed six-decimal values are rounded from underlying quantities verified to 50 working digits in \texttt{verify/hp\_check.py}.}
 \label{tab:separation}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -513,8 +524,8 @@ $82$ & $49/2050 \approx 0.023902$ & $961/2050 \approx 0.468780$ & $961/49 \appro
 
 Although all four theorems above are proved analytically in full generality, we accompany the manuscript with a four-layer verification repository (\url{https://github.com/lluiseriksson/two-vs-two-mutual-uncertainty}) with strictly separated scopes:
 \begin{enumerate}
-  \item \emph{Exact zero-float rational script} (\texttt{verify/verify\_zero\_float.py}, pure Python standard library, AST audit \texttt{(0, 0, 0)}): certifies exclusively exact rational/integer certificates, namely the Pythagorean specializations~\eqref{eq:pyth-spec} for $m \in \{1, 3, 5, 7, 9\}$ ($d \in \{2, 10, 26, 50, 82\}$) and $(a, b, c) \in \{(4,3,5), (12,5,13), (15,8,17)\}$, the rational entries $c_{\op} = 49/100$ ($d = 4$), $c'_{\min} = 4/5$ ($d = 5$), and $c_{\op} = 49/150$ ($d = 6$), the $d = 4$ integer-squared bracket $845692/10^6 < c'_{\min} < 845693/10^6$, the diagonal phase-invariance ratio $c'/c_{\op} = d$, and exact rational Fubini-Study and Arimoto-R\'enyi exponent identities.
-  \item \emph{50-digit transcendental and numerical verification} (\texttt{verify/hp\_check.py}, \texttt{mpmath} at 55 working digits): verifies every decimal and transcendental entry of Table~\ref{tab:separation} (including odd $d \in \{3, 5, 7\}$, $d = 6$, and all logarithmic gains), brute-force $2 \times 2$ block operator norms over all $(i_0, i_1, j_0, j_1) \in \{0, \dots, d-1\}^4$ for $d \in \{2, 3, 4, 5, 6\}$ (residual $< 10^{-48}$), all three attainment regimes of Theorem~\ref{thm:cprime-exact} (residual $< 10^{-50}$), and mixed-state instances of Theorems~\ref{thm:arimoto} and~\ref{thm:main-resolution}.
+  \item \emph{Exact zero-float rational script} (\texttt{verify/verify\_zero\_float.py}, pure Python standard library, AST audit \texttt{(0, 0, 0)}): certifies exclusively exact rational/integer certificates, namely the Pythagorean specializations~\eqref{eq:pyth-spec} for $m \in \{1, 3, 5, 7, 9\}$ ($d \in \{2, 10, 26, 50, 82\}$) and $(a, b, c) \in \{(4,3,5), (12,5,13), (15,8,17)\}$, the rational entries $c_{\op} = 49/100$ ($d = 4$), $c'_{\min} = 4/5$ ($d = 5$), and $c_{\op} = 49/150$ ($d = 6$), the $d = 4$ integer-squared bracket $845692/10^6 < c'_{\min} < 845693/10^6$, the diagonal phase-invariance ratio $c'/c_{\op} = d$, and exact rational Fubini-Study, Lemma~\ref{lem:interpolation} ($\eta = 2/p - 1 = 1 - 2/q$, $p(1+\eta)/2 = 1$), and Arimoto-R\'enyi exponent identities.
+  \item \emph{50-digit transcendental and numerical verification} (\texttt{verify/hp\_check.py}, \texttt{mpmath} at 55 working digits): verifies all underlying transcendental and numerical quantities rounded to six decimals in Table~\ref{tab:separation} (including odd $d \in \{3, 5, 7\}$, $d = 6$, and all logarithmic gains), brute-force $2 \times 2$ block operator norms over all $(i_0, i_1, j_0, j_1) \in \{0, \dots, d-1\}^4$ for $d \in \{2, 3, 4, 5, 6\}$ (residual $< 10^{-48}$), all three attainment regimes of Theorem~\ref{thm:cprime-exact} (residual $< 10^{-50}$), and mixed-state instances of Theorems~\ref{thm:arimoto} and~\ref{thm:main-resolution}.
   \item \emph{Automated test suite with adversarial negative controls} (\texttt{tests/test\_all.py}, \texttt{pytest -W error}): validates unitary-orbit maximization for $c'$, brute-force $c_{\op}$ invariance under random phases and permutations, mixed-state asymmetric-dimension ($d_A \neq d_B$) Arimoto-R\'enyi and mutual-information bounds, and two negative controls confirming (a) strict violation of the naive one-vs-two Hall bound $2\log d + \log c_{\max}$ in the two-vs-two setting when $U \neq I$, and (b) strict violation of the R\'enyi bound for non-dual parameters $(\alpha, \beta) = (\infty, \infty)$.
   \item \emph{Lean 4.36.0 pure-\texttt{Init} algebraic certificates} (\texttt{lean/TwoVsTwoUncertainty/Basic.lean} and \texttt{Audit.lean}, compiled with \texttt{-DwarningAsError=true}): machine-checks 12 exact integer theorems supporting the algebraic core (Pythagorean Gram identities, the sum-of-squares $2 \times 2$ quadratic-form operator-norm upper bound, general-$m$ strict separation and non-triviality identities, the Fubini-Study Lagrange identity, the Arimoto-R\'enyi dual prefactor identity, and the $d = 4$ and Table~\ref{tab:separation} integer certificates). \texttt{Audit.lean} confirms zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}).
 \end{enumerate}
@@ -523,13 +534,13 @@ Although all four theorems above are proved analytically in full generality, we 
 
 \section{Self-Contained Certificate Data and Reproducibility Ledger}\label{app:ledger}
 
-To make every computational certificate auditable directly from this manuscript, we record the exact scope partition and certificate parameters matching \texttt{verify/verify\_zero\_float.py}, \texttt{verify/hp\_check.py}, and \texttt{lean/TwoVsTwoUncertainty/Basic.lean}.
+To make all numerical parameters, rational certificates, and formal theorem identifiers transparent and reproducible from this manuscript (with full code execution in the companion repository), we record the exact scope partition and certificate parameters matching \texttt{verify/verify\_zero\_float.py}, \texttt{verify/hp\_check.py}, and \texttt{lean/TwoVsTwoUncertainty/Basic.lean}.
 
 \paragraph{Exact scope partition.}
 \begin{itemize}
-  \item \texttt{verify/verify\_zero\_float.py} verifies exact rational identities only: Table~\ref{tab:separation} rational fractions for $d \in \{2, 10, 26, 50, 82\}$ ($c_{\op}$, $c'_{\min}$, $c'_{\min}/c_{\op}$), rational entries $c_{\op} = 49/100$ ($d = 4$), $c'_{\min} = 4/5$ ($d = 5$), and $c_{\op} = 49/150$ ($d = 6$), the exact integer-squared bracket $(845692 - 430000)^2 < (24 \cdot 10^4)^2 \cdot 3 < (845693 - 430000)^2$ for $d = 4$, diagonal phase-invariance ratios $c'/c_{\op} = d$ for $d \in \{2, 3, 4, 5, 10, 26\}$, and rational Fubini-Study and Arimoto-R\'enyi dual exponent identities.
-  \item \texttt{verify/hp\_check.py} verifies all decimal and transcendental values in Table~\ref{tab:separation} (including odd $d \in \{3, 5, 7\}$, $d = 6$, irrational $c'_{\min}$ for $d = 4$, and all nat/bit logarithmic gains), plus 50-digit brute-force $2 \times 2$ block verification ($d \in \{2, 3, 4, 5, 6\}$), all three $c'$-attainment regimes, and mixed-state checks of~\eqref{eq:arimoto-ur} and~\eqref{eq:main-mi}.
-  \item \texttt{lean/TwoVsTwoUncertainty/Basic.lean} formalizes 12 exact \texttt{Int}-arithmetic theorems (general algebraic identities over $\mathbb{Z}$ and concrete integer inequalities for $d = 4$ and Table~\ref{tab:separation} Pythagorean numerators) using pure \texttt{Init} with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$; analytic complex interpolation, continuous trigonometric identities, and transcendental logarithms are proved analytically in Sections~\ref{sec:cprime} through~\ref{sec:separation} and cross-checked numerically by \texttt{hp\_check.py} and \texttt{tests/test\_all.py}.
+  \item \texttt{verify/verify\_zero\_float.py} verifies exact rational identities only: Table~\ref{tab:separation} rational fractions for $d \in \{2, 10, 26, 50, 82\}$ ($c_{\op}$, $c'_{\min}$, $c'_{\min}/c_{\op}$), rational entries $c_{\op} = 49/100$ ($d = 4$), $c'_{\min} = 4/5$ ($d = 5$), and $c_{\op} = 49/150$ ($d = 6$), the exact integer-squared bracket $(845692 - 430000)^2 < (24 \cdot 10^4)^2 \cdot 3 < (845693 - 430000)^2$ for $d = 4$, diagonal phase-invariance ratios $c'/c_{\op} = d$ for $d \in \{2, 3, 4, 5, 10, 26\}$, rational Fubini-Study identities, and the exact Lemma~\ref{lem:interpolation} and Arimoto-R\'enyi dual exponent identities ($\eta = 2/p - 1 = 1 - 2/q$, $p(1+\eta)/2 = 1$, and $\alpha/(1-\alpha) = \beta/(\beta-1)$).
+  \item \texttt{verify/hp\_check.py} verifies all underlying transcendental and numerical values rounded to six decimals in Table~\ref{tab:separation} (including odd $d \in \{3, 5, 7\}$, $d = 6$, irrational $c'_{\min}$ for $d = 4$, and all nat/bit logarithmic gains) to 50 working digits, plus 50-digit brute-force $2 \times 2$ block verification ($d \in \{2, 3, 4, 5, 6\}$), all three $c'$-attainment regimes, and mixed-state checks of~\eqref{eq:arimoto-ur} and~\eqref{eq:main-mi}.
+  \item \texttt{lean/TwoVsTwoUncertainty/Basic.lean} formalizes 12 exact \texttt{Int}-arithmetic theorems (\texttt{pythagorean\_gram\_sum}, \texttt{pythagorean\_gram\_diff}, \texttt{gram\_quadratic\_sos}, \texttt{gram\_quadratic\_upper\_bound}, \texttt{pythagorean\_separation\_identity}, \texttt{pythagorean\_strict\_separation}, \texttt{pythagorean\_nontriviality\_identity}, \texttt{pythagorean\_strict\_nontriviality}, \texttt{fubini\_study\_lagrange\_identity}, \texttt{arimoto\_dual\_prefactor\_identity}, \texttt{d4\_c\_prime\_exact\_bracket}, and \texttt{table1\_pythagorean\_checkpoints}) using pure \texttt{Init} with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$; analytic complex interpolation, continuous trigonometric identities, and transcendental logarithms are proved analytically in Sections~\ref{sec:cprime} through~\ref{sec:separation} and cross-checked numerically by \texttt{hp\_check.py} and \texttt{tests/test\_all.py}.
 \end{itemize}
 
 \paragraph{Exact certificate parameters for Table~\ref{tab:separation}.}
@@ -558,13 +569,16 @@ pytest -v -W error tests/test_all.py
 cd lean && lake build
 \end{verbatim}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 
 \bibitem{Arimoto1977}
 S.~Arimoto, ``Information measures and capacity of order $\alpha$ for discrete memoryless channels,'' in \emph{Topics in Information Theory}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{16}, 41-52 (1977).
 
 \bibitem{BenedekPanzone1961}
 A.~Benedek and R.~Panzone, ``The spaces $L^p$, with mixed norm,'' \emph{Duke Math.\ J.} \textbf{28}, 301-324 (1961).
+
+\bibitem{Berta2010}
+M.~Berta, M.~Christandl, R.~Colbeck, J.~M.~Renes, and R.~Renner, ``The uncertainty principle in the presence of quantum memory,'' \emph{Nature Physics} \textbf{6}, 659-663 (2010).
 
 \bibitem{ColesBertaTomamichelWehner2017}
 P.~J.~Coles, M.~Berta, M.~Tomamichel, and S.~Wehner, ``Entropic uncertainty relations and their applications,'' \emph{Rev.\ Mod.\ Phys.} \textbf{89}, 015002 (2017).
@@ -583,6 +597,9 @@ M.~J.~W.~Hall, ``Information exclusion principle for complementary observables,'
 
 \bibitem{Hall1997}
 M.~J.~W.~Hall, ``Quantum information and correlation bounds,'' \emph{Phys.\ Rev.\ A} \textbf{55}, 100-113 (1997).
+
+\bibitem{KrivachyFrowisBrunner2018}
+T.~Kriv\'achy, F.~Fr\"owis, and N.~Brunner, ``Tight steering inequalities from generalized entropic uncertainty relations,'' \emph{Phys.\ Rev.\ A} \textbf{98}, 062111 (2018); \texttt{arXiv:1807.09603}.
 
 \bibitem{MaassenUffink1988}
 H.~Maassen and J.~B.~M.~Uffink, ``Generalized entropic uncertainty relations,'' \emph{Phys.\ Rev.\ Lett.} \textbf{60}, 1103-1106 (1988).

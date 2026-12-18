@@ -147,6 +147,15 @@ def verify_fubini_study_and_renyi_identities() -> None:
         assert (1 - theta) * Fraction(1, 2) + theta * Fraction(1, 1) == Fraction(1, 2 * alpha)
         assert (1 - theta) * Fraction(1, 2) == Fraction(1, 2 * beta)
         assert (beta / (beta - 1)) * theta == 1
+        # Explicit Lemma 4 interpolation parameter check: p = 2*alpha, q = 2*beta
+        p_exp = 2 * alpha
+        q_exp = 2 * beta
+        assert Fraction(1, p_exp) + Fraction(1, q_exp) == 1
+        eta = Fraction(2, p_exp) - 1
+        assert eta == 1 - Fraction(2, q_exp)
+        assert 0 < eta < 1
+        assert p_exp * (1 + eta) / 2 == 1
+        assert eta / 2 == Fraction(1, 2) - Fraction(1, q_exp)
     print("CHECK_4_FUBINI_STUDY_AND_RENYI: PASS")
 
 
